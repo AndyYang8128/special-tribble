@@ -5,4 +5,4 @@ Back to the main topic, I am about to introduce my documents.
 
 ## Code
 
-添加一些内容。
+Alright, let's start the official introduction.
