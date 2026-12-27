@@ -21,7 +21,7 @@ For example:
 >
 > ...
 
-When an invalid number is entered, the program will prompt:Invalid input. Please try again.
+When an invalid number is entered, the program will prompt:Out of range. Please try again.
 For example:
 
 > Odd/even number checker (enter c to clear the screen, enter e to exit)
