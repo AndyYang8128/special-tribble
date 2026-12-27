@@ -5,6 +5,10 @@ Back to the main topic, I am about to introduce my documents.
 Although programs can vary in countless ways, they all have main functions:
 * Enter c to clear the screen.
 * Enter e to exit the program.
+
+All the files in this repo can run on any system.
+
+All the code is generated with the help of Copilot.
 ## even_odd_number_check.cpp
 This is an even-odd number checker.
 ### Function
@@ -48,4 +52,9 @@ For example:
 >
 > ...
 
+Note: Although there is 
+
+> cout << "Invalid input. Please try again."; 
+
+in the code, it usually won’t get triggered unless you deliberately trigger it.
 That's all the features.
