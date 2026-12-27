@@ -3,8 +3,8 @@ I made up the name randomly. Really.
 Back to the main topic, I am about to introduce my documents.
 # Code
 Although programs can vary in countless ways, they all have main functions:
-* Enter `c` to clear the screen.
-* Enter `e` to exit the program.
+* Enter c to clear the screen.
+* Enter e to exit the program.
 ## even_odd_number_check.cpp
 This is an even-odd number checker.
 ### Function
