@@ -3,8 +3,8 @@ I made up the name randomly. Really.
 Back to the main topic, I am about to introduce my documents.
 # Code
 Although programs can vary in countless ways, they all have main functions:
-* Enter c to clear the screen.
-* Enter e to exit the program.
+* Enter `c` to clear the screen.
+* Enter `e` to exit the program.
 ## even_odd_number_check.cpp
 This is an even-odd number checker.
 ### Function
@@ -13,11 +13,11 @@ For example:
 
 > Odd/even number checker (enter c to clear the screen, enter e to exit)
 >
-> 67
+> Enter an integer:67
 >
 > 67 is odd.
 >
-> Odd/even number checker (enter c to clear the screen, enter e to exit)
+> Enter an integer:
 >
 > ...
 
@@ -26,11 +26,12 @@ For example:
 
 > Odd/even number checker (enter c to clear the screen, enter e to exit)
 >
-> 999999999999999999999999999999999999999999999999999999999999999999999
+> 
+> Enter an integer:999999999999999999999999999999999999999999999999999999999999999999999
 >
-> Invalid input. Please try again.
+> Out of range. Please try again.
 >
-> Odd/even number checker (enter c to clear the screen, enter e to exit)
+> Enter an integer:
 >
 > ...
 
@@ -39,11 +40,11 @@ For example:
 
 > Odd/even number checker (enter c to clear the screen, enter e to exit)
 >
-> abc123
+> Enter an integer:abc123
 >
 > Invalid input. Enter an integer, c to clear the screen, or e to exit.
 >
-> Odd/even number checker (enter c to clear the screen, enter e to exit)
+> Enter an integer:
 >
 > ...
 
