@@ -1,62 +1,80 @@
 # special-tribble
-I made up the name randomly. Really.
-Back to the main topic, I am about to introduce my documents.
-# Code
-Although programs can vary in countless ways, they all have main functions:
-* Enter c to clear the screen.
-* Enter e to exit the program.
 
-All the files in this repo can run on any system.
+## Overview
 
-All the code is generated with the help of Copilot.
-## even_odd_number_check.cpp
-This is an even-odd number checker.
-### Function
-You can enter an integer, and the program will determine whether it's odd or even, then give you the result, repeating over and over.
-For example:
+special-tribble is a small, cross-platform C++ collection of interactive command-line utilities:
 
-> Odd/even number checker (enter c to clear the screen, enter e to exit)
->
-> Enter an integer:67
->
-> 67 is odd.
->
-> Enter an integer:
->
-> ...
+- An odd/even number checker that validates integer input and reports whether each entered value is odd or even.
+- A sorting program that sorts a user-provided list of integers in ascending or descending order.
 
-When an invalid number is entered, the program will prompt:Out of range. Please try again.
-For example:
+Both programs are written in standard C++ and use platform-specific terminal support only when necessary. They work on Windows and POSIX-compatible systems (including Linux and macOS), with Windows screen clearing via `cls`, POSIX screen clearing via terminal escape sequences, and POSIX raw-terminal input handling for responsive keyboard interaction.
 
-> Odd/even number checker (enter c to clear the screen, enter e to exit)
->
-> 
-> Enter an integer:999999999999999999999999999999999999999999999999999999999999999999999
->
-> Out of range. Please try again.
->
-> Enter an integer:
->
-> ...
+## Odd/even number checker
 
-When the input is invalid, the program will output:Invalid input. Enter an integer, c to clear the screen, or e to exit.
-For example:
+`even_odd_number_check.cpp` repeatedly accepts integer values and determines their parity.
 
-> Odd/even number checker (enter c to clear the screen, enter e to exit)
->
-> Enter an integer:abc123
->
-> Invalid input. Enter an integer, c to clear the screen, or e to exit.
->
-> Enter an integer:
->
-> ...
+Features:
 
-Note: Although there is 
+- Uses `long long` integers, with range checking through `std::stoll`.
+- Rejects partial conversions, such as `12abc`, instead of accepting the beginning of a mixed input.
+- Handles invalid, non-numeric input and values outside the supported range with clear retry messages.
+- Supports `c` or `C` to clear the screen and redisplay the title.
+- Supports `e` or `E` to exit the program.
+- Repeats continuously until the user exits.
 
-> cout << "Invalid input. Please try again."; 
+Example:
 
-in the code, it usually won’t get triggered unless you deliberately trigger it.
+```text
+Odd/even number checker (enter c to clear the screen, enter e to exit)
+Enter an integer: 67
+67 is odd.
+Enter an integer: 42
+42 is even.
+```
 
-# even_odd_number_check
+## Integer sorting program
 
+`root_cross_platform_sort.cpp` provides an interactive integer sorting utility.
+
+Features:
+
+- Lets the user choose ascending order (`1`) or descending order (`2`) before sorting.
+- Accepts a positive number of integers to sort.
+- Reads the requested integers from a single line, separated by spaces.
+- Uses `long long` values and checks for malformed or non-numeric input.
+- Verifies that the entered integer count matches the requested count.
+- Rejects extra integers and prompts the user to enter the exact requested set again.
+- Uses `std::sort` for ascending order and `std::sort` with `std::greater<long long>` for descending order.
+- Supports `c` or `C` to clear the screen and restart the session.
+- Supports `e` or `E` to exit.
+- Includes backspace editing and interactive terminal input handling on Windows and POSIX systems.
+- Reports terminal-input failures clearly on POSIX systems.
+- Returns to the main workflow after sorting, allowing additional sorting operations.
+
+Example:
+
+```text
+Enter 1 for ascending or 2 for descending: 1
+Enter the number of integers: 5
+Enter 5 integers on one line (separated by spaces): 42 -7 13 0 9
+Sorted result: -7 0 9 13 42
+```
+
+## Building
+
+Compile each utility with a C++ compiler that supports C++11 or newer. For example:
+
+```bash
+g++ even_odd_number_check.cpp -o even_odd_number_check
+g++ root_cross_platform_sort.cpp -o root_cross_platform_sort
+```
+
+On Windows, the same source files can be compiled with a compatible C++ compiler such as MSVC or MinGW. Both programs use compile-time platform detection to select the appropriate terminal APIs.
+
+## Input controls
+
+- Enter `c` or `C` to clear the screen.
+- Enter `e` or `E` to exit.
+- Invalid input is rejected with a prompt to try again.
+
+All source code in this repository was created with assistance from GitHub Copilot.
