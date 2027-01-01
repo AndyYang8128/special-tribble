@@ -61,9 +61,30 @@ in the code, it usually won’t get triggered unless you deliberately trigger it
 # even_odd_number_check
 
 ## root_cross_platform_sort.cpp
-This cross-platform sorting program reads integers from the terminal and displays them in ascending or descending order. It asks the user to choose a sort direction, enter the number of integers, and then provide exactly that many integers on one line.
+`root_cross_platform_sort.cpp` is an interactive, cross-platform integer sorting utility written in C++. It runs in a terminal and guides the user through selecting a sort order, specifying the number of values to sort, and entering those values as a space-separated list.
 
-The program validates the requested count and entered values, accepts `long long` integers, and uses C++'s standard sorting algorithm. It supports Windows and Unix-like systems. Enter `c` to clear the screen or `e` to exit.
+The program supports two sorting modes:
+
+- Ascending order: values are arranged from the smallest to the largest.
+- Descending order: values are arranged from the largest to the smallest.
+
+It uses `std::sort` from the C++ standard library, with `std::greater<long long>` selected for descending order. The input values are stored in a `std::vector<long long>`, allowing signed 64-bit integers and preserving their original numeric precision during sorting.
+
+The program includes several validation and input-handling features:
+
+- The sort mode must be `1` for ascending or `2` for descending.
+- The number of integers must be greater than zero.
+- The requested count is validated before values are collected.
+- Exactly the requested number of integers must be entered on one line.
+- Values must be separated by spaces.
+- Extra values, missing values, malformed values, and partially valid input are rejected with a retry prompt.
+- Numeric values are parsed through `std::istringstream`, and excess input characters are detected for scalar prompts.
+- The sorted result is printed on a single line prefixed by `Sorted result:`.
+- After a result is displayed, the program continues to accept another sorting request in a loop.
+
+The terminal input implementation is designed to work on both Windows and Unix-like systems. On Windows, it uses `_getch()` from `<conio.h>` for character-by-character input. On Unix-like systems, it uses `read()` and temporarily switches the terminal to raw mode with `termios`, then restores the original terminal settings when input handling finishes. Input is echoed as it is typed, and backspace is supported to remove characters already entered.
+
+The program relies only on standard C++ facilities and platform terminal APIs. No third-party libraries are required.
 
 ### Build and run
 ```bash
