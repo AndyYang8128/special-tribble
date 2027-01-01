@@ -59,3 +59,14 @@ Note: Although there is
 in the code, it usually won’t get triggered unless you deliberately trigger it.
 
 # even_odd_number_check
+
+## root_cross_platform_sort.cpp
+This cross-platform sorting program reads integers from the terminal and displays them in ascending or descending order. It asks the user to choose a sort direction, enter the number of integers, and then provide exactly that many integers on one line.
+
+The program validates the requested count and entered values, accepts `long long` integers, and uses C++'s standard sorting algorithm. It supports Windows and Unix-like systems. Enter `c` to clear the screen or `e` to exit.
+
+### Build and run
+```bash
+g++ root_cross_platform_sort.cpp -o root_cross_platform_sort
+./root_cross_platform_sort
+```
